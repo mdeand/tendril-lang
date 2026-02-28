@@ -1,0 +1,6 @@
+\title A minimal example
+\date 2026-2-27
+
+Hello world!
+
+\(concat (map '(a b c) (lambda (x) (symbol->string x))))

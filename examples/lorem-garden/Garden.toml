@@ -1,0 +1,19 @@
+[garden]
+name = "lorem-garden"
+description = "A showcase garden demonstrating Tendril's features."
+
+[paths]
+source = "src"
+output = "_site"
+
+[build]
+backend = "html"
+type_check = true
+
+[metadata]
+language = "en"
+author = "Tendril Contributors"
+
+[serve]
+port = 3000
+watch = true

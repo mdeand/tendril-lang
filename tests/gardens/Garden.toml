@@ -1,0 +1,114 @@
+# Garden.toml — manifest for a Tendril digital garden.
+#
+# Place this file at the root of your garden directory.  The Tendril CLI
+# discovers it automatically and uses it to configure compilation, output,
+# and cross-document features.
+
+[garden]
+name = "my-garden"
+description = "A personal digital garden."
+version = "0.1.0"
+authors = ["Alice <alice@example.com>"]
+license = "CC-BY-4.0"
+repository = "https://github.com/alice/my-garden"
+homepage = "https://alice.garden"
+
+# ── Source & output layout ─────────────────────────────────────────────────
+
+[paths]
+# Where Tendril source files live (relative to this file).
+source = "."
+# Where compiled output is written.
+output = "_site"
+# Static assets (images, CSS, JS) copied verbatim to output.
+assets = "assets"
+# Reusable partials / components that can be included in pages.
+include = "include"
+
+# ── Build settings ─────────────────────────────────────────────────────────
+
+[build]
+# Default backend: "html" | "markdown"
+backend = "html"
+# Enable type checking (Dhall-style annotations).
+type_check = true
+# Emit source maps alongside output for debugging.
+source_maps = false
+# Treat warnings as errors.
+strict = false
+# Glob patterns of source files to exclude from compilation.
+exclude = ["drafts/**", "_scratch/**"]
+# Extra file extensions to treat as Tendril source (beyond .tnd).
+extensions = [".tnd"]
+
+# ── Metadata defaults ─────────────────────────────────────────────────────
+# Values here are inherited by every page unless overridden by in-document
+# directives.
+
+[metadata]
+language = "en"
+author = "Alice"
+
+# Custom key-value pairs are allowed and forwarded to templates.
+[metadata.extra]
+theme = "evergreen"
+footer = "Made with Tendril."
+
+# ── Taxonomy ──────────────────────────────────────────────────────────────
+# Define the tag vocabularies the garden recognises.  Unknown tags can be
+# allowed or flagged as warnings.
+
+[taxonomy]
+# Known tags — used for autocompletion, validation, and index generation.
+tags = ["rust", "gardening", "til", "recipe", "book-note"]
+# When true, pages with tags not listed above produce a warning.
+strict = false
+
+# ── Collections ───────────────────────────────────────────────────────────
+# Named subsets of pages, useful for building indices, feeds, or sub-sites.
+
+[collections.posts]
+pattern = "posts/**/*.tnd"
+sort_by = "date"
+order = "desc"
+
+[collections.notes]
+pattern = "notes/**/*.tnd"
+sort_by = "title"
+order = "asc"
+
+# ── Links & backlinks ────────────────────────────────────────────────────
+
+[links]
+# Validate that all internal [[wiki-links]] resolve.
+check_internal = true
+# Validate external URLs at build time (HTTP HEAD).
+check_external = false
+# Generate backlink metadata for each page.
+backlinks = true
+
+# ── Feeds ─────────────────────────────────────────────────────────────────
+
+[feed]
+enabled = true
+format = "atom"          # "atom" | "rss" | "json"
+title = "Alice's Garden"
+limit = 20               # max items in the feed
+
+# ── Plugins ───────────────────────────────────────────────────────────────
+# External or built-in plugins that hook into the build pipeline.
+
+[[plugins]]
+name = "search-index"
+enabled = true
+
+[[plugins]]
+name = "sitemap"
+enabled = true
+
+# ── Serve (dev server) ────────────────────────────────────────────────────
+
+[serve]
+port = 3000
+open = true  # open browser on `tendril serve`
+watch = true # rebuild on file changes

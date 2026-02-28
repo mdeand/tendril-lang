@@ -1,0 +1,46 @@
+\title De Finibus Bonorum et Malorum
+\date 2026-02-28
+\author Marcus Tullius Cicero
+\language la
+
+\(heading 1 "Liber Primus")
+
+Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
+veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+
+\(heading 2 "Quis autem")
+
+Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit,
+sed quia \(bold "consequuntur magni dolores") eos qui ratione voluptatem
+sequi nesciunt.
+
+\(heading 2 "Neque porro")
+
+Neque porro quisquam est, qui dolorem ipsum quia \(italic "dolor sit amet"),
+consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt
+ut labore et dolore magnam aliquam quaerat voluptatem.
+
+\(heading 2 "Useful Links")
+
+\(link "https://www.loremipsum.de/downloads/original.txt" "Original Latin text")
+
+\(link "https://en.wikipedia.org/wiki/De_finibus_bonorum_et_malorum" "Wikipedia article")
+
+\(heading 2 "Computations")
+
+\(: word-count Str)
+\(define word-count "Approximately 500 words in this section.")
+
+\(display word-count)
+
+\(let ((sections Int 5) (paragraphs-per-section Int 3))
+  (concat "This text has roughly "
+    (concat "15"
+      " paragraphs across all sections.")))
+
+\(heading 2 "Finis")
+
+At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis
+praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias
+excepturi sint occaecati cupiditate non provident.

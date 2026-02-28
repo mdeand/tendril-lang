@@ -1,0 +1,20 @@
+[package]
+name = "tendril"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "src/tendril.rs"
+
+[[bin]]
+name = "tendril"
+path = "src/main.rs"
+
+[dependencies]
+lasso = "0.7.3"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+tiny_http = "0.12"
+notify = "7"
+clap = { version = "4", features = ["derive"] }
+annotate-snippets = "0.12.12"

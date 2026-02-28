@@ -1,0 +1,4 @@
+(define hello-string "hello string!")
+
+(: hello-person (-> Str Str))
+(define hello-person (x) (concat "Hello " x "!"))

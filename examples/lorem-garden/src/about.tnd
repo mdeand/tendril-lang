@@ -1,0 +1,47 @@
+\title About This Garden
+\date 2026-02-28
+\author Tendril Contributors
+\language en
+
+\(heading 1 "About")
+
+This is a demonstration garden built with \(bold "Tendril"), a declarative
+Lisp-flavoured document language for digital gardens.
+
+\(heading 2 "What is Tendril?")
+
+Tendril combines the structure of S-expressions with the readability of
+prose. Write plain text interspersed with \(code "\\(expressions)") to
+produce well-formatted documents.
+
+\(heading 2 "Features Demonstrated")
+
+This garden shows off:
+
+\(bold "Directives") — page metadata like title, date, and author.
+
+\(bold "Inline formatting") — bold, italic, and code spans.
+
+\(bold "Links and images") — hyperlinks and embedded media.
+
+\(bold "Let bindings") — local variables with type annotations.
+
+\(bold "Conditionals") — if/else with boolean logic.
+
+\(bold "Definitions") — reusable named values.
+
+\(bold "String operations") — concat, display, and more.
+
+\(heading 2 "Getting Started")
+
+To serve this garden locally:
+
+\(code "cargo run -- serve examples/lorem-garden")
+
+Then open \(link "http://localhost:3000" "http://localhost:3000") in your
+browser. Edit any \(code ".tnd") file and the server will rebuild
+automatically.
+
+\(heading 2 "Learn More")
+
+\(link "https://github.com/mdeand/tendril-lang" "Tendril on GitHub")
