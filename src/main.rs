@@ -11,11 +11,12 @@ use clap::{Parser, Subcommand};
 #[command(
     name = "tendril",
     version = "0.1.0",
-    about = "The Tendril language toolchain."
+    about = "The Tendril language toolchain.",
+    arg_required_else_help = true 
 )]
 struct Cli {
     #[command(subcommand)]
-    command: Option<Command>,
+    command: Command,
 }
 
 #[derive(Subcommand)]
@@ -39,12 +40,8 @@ fn main() {
     let cli = Cli::parse();
 
     match cli.command {
-        Some(Command::Build { path }) => cmd_build(path),
-        Some(Command::Serve { path, port }) => cmd_serve(path, port),
-        None => {
-            println!("tendril 0.1.0");
-            println!("usage: tendril <build|serve> [options]");
-        }
+        Command::Build { path } => cmd_build(path),
+        Command::Serve { path, port } => cmd_serve(path, port),
     }
 }
 
